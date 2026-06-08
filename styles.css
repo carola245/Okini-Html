@@ -1,0 +1,248 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL
+   ========================================================================== */
+:root {
+    /* Paleta Kyoto Twilight (Inspirada en los atardeceres de Kioto y el café) */
+    --morado-principal: #4A2E80;  /* Profundo, místico y premium */
+    --morado-acento: #8A5CF5;     /* Vibrante, ideal para botones e interacción */
+    --fondo-claro: #F9F6FC;       /* Blanco con un levísimo matiz lavanda */
+    --fondo-oscuro: #1E1233;      /* Morado casi negro para contrastes VIP */
+    --dorado-contraste: #E2B65C;  /* Tono grano tostado/oro para precios y destaques */
+    --texto-oscuro: #2D1F47;
+    --texto-claro: #FFFFFF;
+    
+    /* Tipografías de Google Fonts */
+    --fuente-titulos: 'Playfair Display', serif;
+    --fuente-cuerpo: 'Poppins', sans-serif;
+}
+
+/* Reset básico para evitar márgenes rebeldes del navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Comportamiento fluido del scroll al usar enlaces internos (#) */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--fondo-claro);
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+}
+
+/* ==========================================================================
+   2. COMPONENTES ESTRUCTURALES (HERO & CONTENEDORES)
+   ========================================================================== */
+
+/* Hero Section: Bienvenida con degradado místico */
+.hero {
+    background: linear-gradient(135deg, var(--fondo-oscuro), var(--morado-principal));
+    color: var(--texto-claro);
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    color: var(--texto-claro);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Contenedor central de la página */
+.menu-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   3. CUADRÍCULA DE MÉTODOS DE CAFÉ (CSS GRID)
+   ========================================================================== */
+
+/* Grid que se adapta automáticamente al tamaño de la pantalla */
+.grid-metodos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+/* Tarjetas individuales de café */
+.card-cafe {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px 25px;
+    border: 1px solid rgba(74, 46, 128, 0.08);
+    box-shadow: 0 4px 20px rgba(30, 18, 51, 0.04);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Efecto hover interactivo y elegante */
+.card-cafe:hover {
+    transform: translateY(-8px);
+    border-color: var(--morado-acento);
+    box-shadow: 0 12px 30px rgba(74, 46, 128, 0.1);
+}
+
+.card-cafe h3 {
+    color: var(--morado-principal);
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+/* Etiqueta de precio destacada */
+.precio-tag {
+    font-size: 1.8rem;
+    font-family: var(--fuente-titulos);
+    color: var(--morado-principal);
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* ==========================================================================
+   4. SECCIÓN DESTACADA: CATA SEMANAL
+   ========================================================================== */
+.cata-section {
+    background-color: var(--fondo-oscuro);
+    color: var(--texto-claro);
+    padding: 60px 40px;
+    text-align: center;
+    border-radius: 20px;
+    margin: 60px auto;
+    max-width: 100%;
+    box-shadow: 0 10px 40px rgba(30, 18, 51, 0.2);
+}
+
+.cata-section h2 {
+    color: var(--dorado-contraste);
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+/* Pequeña etiqueta de disponibilidad */
+.cupos-badge {
+    display: inline-block;
+    background-color: rgba(226, 182, 92, 0.15);
+    border: 1px solid var(--dorado-contraste);
+    color: var(--dorado-contraste);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   5. BOTONES E INTERACTIVIDAD
+   ========================================================================== */
+.btn-primary {
+    background-color: var(--morado-acento);
+    color: var(--texto-claro);
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--fuente-cuerpo);
+    font-weight: 500;
+    width: 100%;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--morado-principal);
+    box-shadow: 0 4px 15px rgba(138, 92, 245, 0.3);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Modificador para el botón del Hero (ancho adaptable, no ocupa el 100%) */
+.hero .btn-primary {
+    width: auto;
+    padding: 14px 35px;
+}
+
+/* ==========================================================================
+   6. FORMULARIO DE RESERVAS e INPUTS
+   ========================================================================== */
+form input[type="text"],
+form input[type="email"],
+form input[type="number"],
+form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(74, 46, 128, 0.2);
+    border-radius: 8px;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    color: var(--texto-oscuro);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+/* Efecto de enfoque (Focus) cuando el estudiante o usuario hace clic en un input */
+form input:focus,
+form select:focus {
+    border-color: var(--morado-acento);
+    box-shadow: 0 0 0 3px rgba(138, 92, 245, 0.15);
+}
+
+/* Estilos de feedback dinámico para cuando uses JavaScript */
+.feedback-exito {
+    background-color: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #C8E6C9;
+}
+
+.feedback-error {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+}
+
+/* Responsive para pantallas pequeñas (Celulares) */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .cata-section h2 {
+        font-size: 2rem;
+    }
+    #reservas {
+        padding: 25px 20px !important;
+    }
+}

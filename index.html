@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ookini - Café de Especialidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header
+        style="background-color: var(--fondo-oscuro); padding: 20px; display: flex; justify-content: space-between; align-items: center; color: white;">
+        <div class="logo"
+            style="font-family: var(--fuente-titulos); font-size: 1.8rem; font-weight: bold; color: var(--dorado-contraste);">
+            Ookini</div>
+        <nav>
+            <span style="font-size: 0.9rem; opacity: 0.8;">Horario: Todos los días 8:00 a.m. - 8:00 p.m.</span>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Ookini</h1>
+        <p>El arte del goteo lento e inspirado en la tradición de Kioto</p>
+        <a href="#reservas" class="btn-primary" style="text-decoration: none; display: inline-block;">Reservar una
+            Experiencia</a>
+    </section>
+
+    <main class="menu-container">
+
+        <section>
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 10px; color: var(--morado-principal);">
+                Nuestro Menú</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 40px auto; opacity: 0.8;">
+                Descubre nuestros métodos artesanales. Las preparaciones especiales requieren reserva previa debido a su
+                complejidad.
+            </p>
+
+            <h3
+                style="font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid rgba(74, 46, 128, 0.1); padding-bottom: 5px;">
+                Preparaciones Especiales <span
+                    style="font-size: 0.9rem; font-weight: normal; color: var(--morado-acento);">(Con Reserva - Máx. 2
+                    por persona)</span>
+            </h3>
+
+            <div class="grid-metodos">
+                <article class="card-cafe">
+                    <h3>Método V60</h3>
+                    <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.7;">Extracción limpia que resalta las notas
+                        florales y frutales del grano.</p>
+                    <div class="precio-tag">$5</div>
+                    <a href="#reservas" class="btn-primary" style="text-decoration: none; display: block;"
+                        onclick="seleccionarMetodo('v60')">Reservar Taza</a>
+                </article>
+
+                <article class="card-cafe">
+                    <h3>Kyoto Drip</h3>
+                    <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.7;">Goteo lento gota a gota en frío durante
+                        horas. Intenso y aromático.</p>
+                    <div class="precio-tag">$7</div>
+                    <a href="#reservas" class="btn-primary" style="text-decoration: none; display: block;"
+                        onclick="seleccionarMetodo('kyoto')">Reservar Taza</a>
+                </article>
+
+                <article class="card-cafe">
+                    <h3>Siphon Japón</h3>
+                    <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.7;">Proceso de vacío teatral que ofrece una
+                        taza de cuerpo pleno y limpio.</p>
+                    <div class="precio-tag">$8</div>
+                    <a href="#reservas" class="btn-primary" style="text-decoration: none; display: block;"
+                        onclick="seleccionarMetodo('siphon')">Reservar Taza</a>
+                </article>
+            </div>
+
+            <div style="margin-top: 5px; padding: 40px 0;">
+                <h3
+                    style="font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid rgba(74, 46, 128, 0.1); padding-bottom: 5px;">
+                    Disponible Sin Reserva <span style="font-size: 0.9rem; font-weight: normal; opacity: 0.7;">(En Barra
+                        / Walk-in)</span>
+                </h3>
+                <div
+                    style="background-color: white; padding: 25px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--morado-principal); box-shadow: 0 4px 15px rgba(30, 18, 51, 0.05);">
+                    <div>
+                        <h4 style="font-size: 1.3rem; font-family: var(--fuente-titulos);">Prensa Francesa</h4>
+                        <p style="opacity: 0.8; font-size: 0.9rem;">Perfecta para compartir en cualquier momento del
+                            día. Sin límites de consumo.</p>
+                    </div>
+                    <div
+                        style="font-size: 1.8rem; font-weight: bold; color: var(--morado-principal); margin-left: 20px;">
+                        $3</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cata-section">
+            <span class="cupos-badge">Solo 8 cupos disponibles</span>
+            <h2>Cata Semanal Exclusiva</h2>
+            <p style="max-width: 600px; margin: 0 auto 20px auto; opacity: 0.9;">
+                Una experiencia guiada por nuestro maestro barista para degustar diferentes orígenes y notas de
+                complejidad internacional.
+            </p>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--dorado-contraste); margin-bottom: 25px;">$25
+                <span style="font-size: 1rem; font-weight: normal; color: white;">/ persona</span></div>
+            <a href="#reservas" class="btn-primary"
+                style="background-color: var(--dorado-contraste); color: var(--fondo-oscuro); text-decoration: none; display: inline-block; font-weight: bold;"
+                onclick="seleccionarMetodo('cata')">Asegurar mi Cupo</a>
+        </section>
+
+        <section id="reservas"
+            style="background-color: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(30, 18, 51, 0.05); max-width: 600px; margin: 50px auto;">
+            <h2 style="text-align: center; color: var(--morado-principal); margin-bottom: 10px;">Sistema de Reservas
+            </h2>
+            <p style="text-align: center; font-size: 0.9rem; margin-bottom: 30px; opacity: 0.7;">Ingresa tus datos para
+                validar disponibilidad según las reglas del café.</p>
+
+            <form id="formulario-reserva" style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <label for="nombre" style="font-weight: 500; font-size: 0.9rem;">Nombre Completo:</label>
+                    <input type="text" id="nombre" required
+                        style="padding: 10px; border: 1px solid rgba(74, 46, 128, 0.2); border-radius: 6px; font-family: var(--fuente-cuerpo);">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <label for="cliente-id" style="font-weight: 500; font-size: 0.9rem;">Correo Electrónico / ID
+                        Único:</label>
+                    <input type="email" id="cliente-id" required
+                        style="padding: 10px; border: 1px solid rgba(74, 46, 128, 0.2); border-radius: 6px; font-family: var(--fuente-cuerpo);">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <label for="experiencia" style="font-weight: 500; font-size: 0.9rem;">¿Qué deseas reservar?</label>
+                    <select id="experiencia" required
+                        style="padding: 10px; border: 1px solid rgba(74, 46, 128, 0.2); border-radius: 6px; font-family: var(--fuente-cuerpo); background-color: white;">
+                        <option value="" disabled selected>Selecciona una opción...</option>
+                        <option value="v60">Método V60 ($5)</option>
+                        <option value="kyoto">Kyoto Drip ($7)</option>
+                        <option value="siphon">Siphon ($8)</option>
+                        <option value="cata">Cata Semanal ($25)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <label for="cantidad" style="font-weight: 500; font-size: 0.9rem;">Cantidad / Tazas:</label>
+                    <input type="number" id="cantidad" min="1" max="8" required
+                        style="padding: 10px; border: 1px solid rgba(74, 46, 128, 0.2); border-radius: 6px; font-family: var(--fuente-cuerpo);">
+                    <small style="color: var(--morado-acento); font-size: 0.8rem;">* Recuerda: Máximo 2 tazas por
+                        persona en métodos especiales.</small>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 10px; padding: 15px;">Confirmar
+                    Reserva</button>
+            </form>
+
+            <div id="mensaje-feedback"
+                style="margin-top: 20px; padding: 15px; border-radius: 6px; display: none; text-align: center; font-weight: 500;">
+            </div>
+        </section>
+
+    </main>
+
+    <footer
+        style="background-color: var(--fondo-oscuro); color: white; text-align: center; padding: 30px 20px; font-size: 0.9rem; opacity: 0.8; margin-top: 50px;">
+        <p>&copy; 2026 Ookini Café. Proyecto de Práctica - Curso de Programación.</p>
+    </footer>
+
+    <script>
+        // Función auxiliar para auto-seleccionar la opción en el formulario al hacer click en las tarjetas
+        function seleccionarMetodo(idMetodo) {
+            const select = document.getElementById('experiencia');
+            if (select) {
+                select.value = idMetodo;
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
